@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Ron and Monperrus [1] run a C compiler (ChibiCC) inside a zero-knowledge virtual machine (RISC Zero), so that a proof binds an assembly file to its source and to the compiler that produced it. We replicate their evaluation on the 52 real-world programs (31 from libsodium, 21 from OpenSSL). We first verify the proofs they published, then rerun their protocol on different hardware. All 52 published proofs are valid, their outputs are reproduced byte for byte, and the tampering scenarios of the paper are rejected. The main claims therefore hold for these programs. We also report ten errors or limitations, the most important being that (i) the reported verification time is dominated by the hashing of the compiler, not by the proof, and (ii) the verifier accepts a substituted compiler. The 200 csmith programs could not be replicated.
+Ron and Monperrus [1] run a C compiler (ChibiCC) inside a zero-knowledge virtual machine (RISC Zero), so that a proof binds an assembly file to its source and to the compiler that produced it. We replicate their evaluation on the 52 real-world programs (31 from libsodium, 21 from OpenSSL). We first verify the proofs they published, then rerun their protocol on different hardware. All 52 published proofs are valid, their outputs are reproduced byte for byte, and the tampering scenarios of the paper are rejected. The main claims therefore hold for these programs. We also report ten errors or limitations, the most important being that (i) the reported verification time is dominated by the hashing of the compiler, not by the proof, and (ii) the verifier accepts a substituted compiler. The 200 csmith programs could not be replicated. This report concerns the arXiv version of February 2026; the paper has since been revised (section 6).
 
 ## 1. Scope and research questions
 
@@ -15,6 +15,8 @@ The original evaluation covers 252 programs. We address the following questions 
 - **RQ3 (security).** Are the four tampering scenarios of the paper rejected?
 
 **Excluded: csmith.** The 200 generated programs are not in the authors' repository, and the paper gives neither the csmith version nor the seeds. Generating other programs would be a new experiment, not a replication.
+
+**Version replicated.** We replicate the arXiv version of February 2026 [1], the only one on arXiv in December 2026. The first author's thesis [2] lists the paper as under major revision at IEEE Transactions on Software Engineering, and summarizes a different evaluation: 200 csmith programs and 15 programs from GNU Coreutils, which are also linked and run. We have not seen the revised paper. Section 6 discusses the consequences.
 
 ## 2. Background
 
@@ -125,7 +127,7 @@ On our 52 proofs, the number of segments *n* explains the measurements almost en
 
 1. **RISC Zero version.** The paper states 3.0.0. The commit it cites and the logs in the repository correspond to 2.0.0.
 2. **Known vulnerability.** Version 2.0.0 is affected by CVE-2025-52484, public and fixed since June 2025, which lets a malicious prover forge proofs. The paper assumes that the proof system is sound. Nothing suggests that the published proofs are forged (section 4.1).
-3. **Unusable assembly.** gcc rejects 5 of the 52 published assembly files (`box_curve25519xchacha20poly1305`, `codecs`, `crypto_box_easy`, `kdf_blake2b`, `ecp_nistputil`), because the compiler mishandled more than six arguments. The authors fixed this in September 2026. A proof shows that the compiler ran, not that the compiler is correct.
+3. **Unusable assembly.** gcc rejects 5 of the 52 published assembly files (`box_curve25519xchacha20poly1305`, `codecs`, `crypto_box_easy`, `kdf_blake2b`, `ecp_nistputil`), because the compiler mishandled more than six arguments. The authors fixed this in September 2026. A proof shows that the compiler ran, not that the compiler is correct (see also [3]).
 4. **Verification time.** The reported 48 to 51 s do not measure the proof. At each run, the verifier recomputes the image ID of the compiler, whose memory image is 202 MB (six copies of a 32 MiB arena). In our tool, this computation takes 17 s, against 11 to 832 ms for our proofs. With a modified source, the proof is never verified and yet the verifier takes as long (about 28 s for us, 50 s for the authors). The cause is demonstrated on our machine and very likely the same on theirs.
 5. **"Succinct" proofs.** The published receipts are composite: they grow with the program, up to 120 MB according to the paper. The fixed cost of finding 4 hides the corresponding growth in verification time.
 6. **Substituted compiler.** The verifier trusts the compiler present on disk. If it is replaced by another one, along with a proof made with it, the verifier accepts. We observed this with the authors' own February version. A TODO in their code hints at the issue, but the paper does not test it.
@@ -143,16 +145,46 @@ On our 52 proofs, the number of segments *n* explains the measurements almost en
 
 **External validity.** Our conclusions cover 52 of the 252 programs of the paper. The Coreutils and Tigress experiments present in the repository were not redone.
 
+**Revised evaluation.** In the summary given by the thesis [2], the 52 files we replicate no longer appear in the evaluation. Findings 3 and 8, which concern these files, may therefore no longer apply to the revised paper. Findings 4 and 5 seem to: the thesis still reports a median verification of about 50 s, and receipts that grow up to 114 MB. Finding 6 applies to the public code of September 2026, whose verifier still reads the compiler from disk.
+
 **Construct validity.** RQ2 and RQ3 use the September compiler and a smaller segment limit, which gives about twice as many segments and larger proofs than in the paper. We did not test the behavior of the assembly, except for one function with eight arguments. The keyword `const` is absent from all 56 sources: they were probably modified, which we did not check. The authors state that they remove it in their Coreutils experiments because their ChibiCC does not support it.
 
 **Reproducibility of the image ID.** On our machine, rebuilding our guests from source gives the same binaries, byte for byte (`scripts/build_guest.sh`). The binaries however contain the paths of the C files and of the Cargo folder, so the same sources are expected to give another image ID on another machine. The exact binaries are therefore included in this repository.
 
 **Status.** This report has not been reviewed by the authors, who have not been contacted yet.
 
-## 7. Conclusion
+## 7. Related work
+
+We started from the references of the paper, then followed the works that cite it and those that cite its closest neighbors (December 2026). We found no other replication, and no other work that runs a complete C or Rust compiler in a zero-knowledge virtual machine to prove provenance. This search relied mostly on abstracts and on one citation index, so it may have missed some. The figures below are those reported by the cited authors.
+
+**Other ways to link a binary to its source.** Reproducible builds let anyone rebuild and compare, but many packages lack the information needed to do so [4]. Attested builds run the compiler in a hardware enclave: Hugenroth et al. [5] build projects as large as LLVM Clang, with 42 s of start-up and 14 % more build time, and Kettle [6] follows the same approach. They are far more practical than the approach replicated here, but require trust in the hardware manufacturer.
+
+**Trust in the compiler.** Thompson [7] showed that a compiler can hide a backdoor absent from its source. A proof of compilation identifies the compiler, but does not show that it is sound; diverse double-compiling [8] addresses that separate question. Malka et al. [9] carry out a similar attack through `strip`, an ordinary build tool. Here the proof stops at the assembly: the assembler, the linker and such tools remain outside it.
+
+**Trust in the virtual machine.** Arguzz [10] found soundness and completeness bugs in several zero-knowledge virtual machines, which gives context to finding 2. Tan et al. [3] show that a compiler bug can lead to a valid proof of the wrong program, on two machines other than RISC Zero. Finding 3 is a similar case, in which the faulty compiler is the proved program itself.
+
+## 8. Conclusion
 
 The central claim is confirmed on the 52 real-world programs: the proofs bind source, compiler and assembly, and the tampering scenarios of the paper are rejected. Two points need attention before relying on the reported figures or on the verifier. Verification time must be separated from the computation of the image ID, and the verifier must know the expected compiler instead of reading it from disk. Both are addressed in the [companion repository](https://github.com/ewenbrune/zk-compilation-improvements).
 
-## Reference
+## References
 
 [1] Ron and Monperrus, "Verifiable Provenance of Software Artifacts with Zero-Knowledge Compilation", [arXiv:2602.11887v1](https://arxiv.org/abs/2602.11887), 2026. Code: [ASSERT-KTH/cosmic-turtle](https://github.com/ASSERT-KTH/cosmic-turtle).
+
+[2] Ron, "Verifiable Software Diversity", doctoral thesis, KTH, [PDF](https://kth.diva-portal.org/smash/get/diva2:2101983/FULLTEXT01.pdf), 2026.
+
+[3] Tan, Chaliasos and Donaldson, "Proving the Wrong Program: Miscompilations as a Threat to zkVM Guarantees", [arXiv:2611.04701](https://arxiv.org/abs/2611.04701), 2026.
+
+[4] Solarin, Kalu, Davis and Amusuo, "Reproducibility is Not Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems", [arXiv:2608.18180](https://arxiv.org/abs/2608.18180), 2026.
+
+[5] Hugenroth, Lins, Mayrhofer and Beresford, "Attestable Builds: Compiling Verifiable Binaries on Untrusted Systems using Trusted Execution Environments", CCS 2025, [arXiv:2505.02521](https://arxiv.org/abs/2505.02521).
+
+[6] Asad and Arko, "Kettle: Attested builds for verifiable software provenance", [arXiv:2605.08363](https://arxiv.org/abs/2605.08363), 2026.
+
+[7] Thompson, "Reflections on Trusting Trust", Communications of the ACM, [doi:10.1145/358198.358210](https://doi.org/10.1145/358198.358210), 1984.
+
+[8] Wheeler, "Countering Trusting Trust through Diverse Double-Compiling", ACSAC 2005, [doi:10.1109/CSAC.2005.17](https://doi.org/10.1109/csac.2005.17).
+
+[9] Malka, Sharma, Monperrus, Zacchiroli and Zimmermann, "Trusting-Trust Attack against an Entire Linux Distribution through Binary Manipulation", [arXiv:2607.24888](https://arxiv.org/abs/2607.24888), 2026.
+
+[10] Hochrainer, Wüstholz and Christakis, "Arguzz: Testing zkVMs for Soundness and Completeness Bugs", [arXiv:2509.10819](https://arxiv.org/abs/2509.10819), 2025.
