@@ -1,27 +1,28 @@
 # zk-compilation-replication
 
-Réplication indépendante de « Verifiable Provenance of Software Artifacts with Zero-Knowledge Compilation » ([arXiv 2602.11887](https://arxiv.org/abs/2602.11887)) : vérification des preuves publiées, puis reprise du protocole. Travail en cours, non relu par les auteurs.
+Independent replication of "Verifiable Provenance of Software Artifacts with Zero-Knowledge Compilation" ([arXiv 2602.11887](https://arxiv.org/abs/2602.11887)): verification of the published proofs, then a rerun of the protocol. Work in progress, not reviewed by the authors.
 
-**Lire [RESULTATS.md](RESULTATS.md)** : résultats, erreurs relevées, limites. Les améliorations proposées sont à part, dans [zk-compilation-improvements](https://github.com/ewenbrune/zk-compilation-improvements).
+**Read [RESULTS.md](RESULTS.md)**: results, errors found, limitations. The proposed improvements are kept separately, in [zk-compilation-improvements](https://github.com/ewenbrune/zk-compilation-improvements).
 
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| `guest/`, `guest_ancien/` | ChibiCC des auteurs, de septembre et de février 2026, avec les binaires exacts |
-| `verifieur_auteurs/` | Vérificateur des auteurs, sans ses 3 lignes de journalisation |
-| `verif200/` | Vérificateur RISC Zero 2.0.0, **version vulnérable** : seulement pour relire les preuves publiées |
-| `outil/` | Notre outil : exécuter, prouver, vérifier, falsifier |
-| `platform/` | Couche entre le C et RISC Zero |
-| `scripts/` | Campagnes et comparaisons ; `historique/` garde les scripts ponctuels tels quels |
-| `figures/` | Figure 4 et tableaux de l'article refaits (SVG, PDF, PNG, Markdown, LaTeX) |
-| `sorties/` | Mesures et assembleurs, sans les preuves, trop lourdes pour Git |
+| `guest/`, `guest_february/` | The authors' ChibiCC, from September and February 2026, with the exact binaries |
+| `authors_verifier/` | The authors' verifier, without its tracing setup |
+| `verif200/` | RISC Zero 2.0.0 verifier, **vulnerable version**: only for reading the published proofs |
+| `tool/` | Our tool: execute, prove, verify, tamper |
+| `platform/` | Layer between C and RISC Zero |
+| `scripts/` | Campaigns and comparisons; `history/` keeps the one-off scripts as they were run, in French and with the old file names |
+| `figures/` | The paper's Figure 4 and tables, redone (SVG, PDF, PNG, Markdown, LaTeX) |
+| `results/` | Measurements and assembly, without the proofs, which are too large for Git |
 
-Les fichiers `resultats.csv` contiennent aussi des colonnes sur la compression (`compression_s`, `court_*`) : elles viennent des mêmes passages et ne servent pas à la réplication.
+The `results.csv` files also have columns about compression (`compression_s`, `succinct_*`): they come from the same runs and are not used in the replication.
 
-## Environnement
+## Environment
 
-- Linux x86-64, `rzup` avec cargo-risczero 3.2.0, r0vm 3.2.0 et Rust 1.97.0 ; bibliothèques figées par `Cargo.lock`.
-- [cosmic-turtle](https://github.com/ASSERT-KTH/cosmic-turtle), commit `35ce353`, à côté de ce dépôt (ou variable `COSMIC`).
-- Pour recompiler les guests : [compilateur C de RISC Zero](https://github.com/risc0/toolchain/releases/download/2024.01.05/riscv32im-linux-x86_64.tar.xz), sha256 `cc19497db5fd1ccd92fa3d315a33cacd4ba480f8d21b3c84dfb5493cfd68da0d`.
-- Pour la carte NVIDIA : CUDA 12.9.1 et `scripts/batir_cuda.sh`.
+- Linux x86-64, `rzup` with cargo-risczero 3.2.0, r0vm 3.2.0 and Rust 1.97.0; libraries pinned by `Cargo.lock`.
+- [cosmic-turtle](https://github.com/ASSERT-KTH/cosmic-turtle), commit `35ce353`, next to this repository (or the `COSMIC` variable).
+- The scripts find our tool through the `TOOL` variable (path of the compiled binary).
+- To recompile the guests: [RISC Zero C compiler](https://github.com/risc0/toolchain/releases/download/2024.01.05/riscv32im-linux-x86_64.tar.xz), sha256 `cc19497db5fd1ccd92fa3d315a33cacd4ba480f8d21b3c84dfb5493cfd68da0d`.
+- For the NVIDIA GPU: CUDA 12.9.1 and `scripts/build_cuda.sh`.
 
-`guest*/`, `platform/` et `verifieur_auteurs/` viennent de cosmic-turtle, licence MIT ([LICENSE-cosmic-turtle](LICENSE-cosmic-turtle)).
+`guest*/`, `platform/` and `authors_verifier/` come from cosmic-turtle, MIT license ([LICENSE-cosmic-turtle](LICENSE-cosmic-turtle)).

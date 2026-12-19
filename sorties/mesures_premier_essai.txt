@@ -1,4 +1,0 @@
-core_hsalsa20 prouver total_s=63.0 preuve_s=48.12 cycles=524288 utiles=239089 genre=brut morceaux=1 image=f16122dd5e4f861457ebf7a8c0c152da6c8fb49cb624bf2039ab878ff52e7fc1 source=e824724d64d72bd858e6afaa3b7a27ef8578e8b524d6d23bc92d29f7da3d1013 asm_octets=1505 asm=a01dff00f4b2120e26c7efed70e3dfc7d44518281b81457cf6d09827b1b78a47
-core_hsalsa20 compresser total_s=23.9 compression_s=6.73 genre=compresse morceaux=1 image=f16122dd5e4f861457ebf7a8c0c152da6c8fb49cb624bf2039ab878ff52e7fc1 source=e824724d64d72bd858e6afaa3b7a27ef8578e8b524d6d23bc92d29f7da3d1013 asm_octets=1505 asm=a01dff00f4b2120e26c7efed70e3dfc7d44518281b81457cf6d09827b1b78a47
-core_hsalsa20 verifier total_s=15.5 octets=271312 verif_ms: mediane=13.35 min=13.23 max=14.19 essais=21
-core_hsalsa20 verifier total_s=16.9 octets=226300 verif_ms: mediane=11.17 min=11.03 max=12.42 essais=21

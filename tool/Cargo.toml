@@ -1,5 +1,5 @@
 [package]
-name = "outil"
+name = "tool"
 version = "0.1.0"
 edition = "2021"
 
@@ -13,6 +13,6 @@ risc0-binfmt = { version = "=3.0.6", default-features = false }
 risc0-zkos-v1compat = "=2.2.3"
 risc0-zkvm = { version = "=3.2.0", default-features = false, features = ["client", "disable-dev-mode"] }
 
-# Preuve dans le programme lui-même, sur la carte NVIDIA.
+# Prove inside the program itself, on the NVIDIA GPU.
 [features]
 cuda = ["risc0-zkvm/cuda"]
