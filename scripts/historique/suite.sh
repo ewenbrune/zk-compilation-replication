@@ -1,7 +1,7 @@
 . ~/.cargo/env; cd ~/zk-chibicc/verif200/risc0; export RUSTUP_TOOLCHAIN=stable
 git checkout -q -- Cargo.toml risc0/binfmt risc0/zkp risc0/core risc0/groth16 risc0/zkvm risc0/circuit/rv32im risc0/circuit/recursion risc0/circuit/keccak
 for d in risc0/sys risc0/bigint2 risc0/build risc0/build_kernel risc0/r0vm risc0/zkos risc0/circuit/keccak-sys risc0/circuit/recursion-sys risc0/circuit/rv32im-sys bonsai rzup tools; do rm -r ./$d; done
-python3 /mnt/c/Users/ewenb/AppData/Local/Temp/claude/s/156908477709/scratchpad/stub.py | wc -l
+python3 $BROUILLON/stub.py | wc -l
 cp Cargo.lock.origine Cargo.lock
 cargo update -w --offline 2>&1 | tail -6 || true
 cargo update -w 2>&1 | tail -6

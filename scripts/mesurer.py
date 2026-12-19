@@ -1,7 +1,7 @@
 """Prouve, compresse et vérifie des fichiers, un par un : chaque preuve a toute la machine pour elle."""
-import pathlib, subprocess, sys, time
-B = pathlib.Path.home() / "zk-chibicc"; R = B / "replique"
-O = pathlib.Path.home() / ".cache/zk-chibicc/release/outil"
+import os, pathlib, subprocess, sys, time
+R = pathlib.Path(__file__).resolve().parents[1]; S = pathlib.Path(os.environ.get("COSMIC", R.parent / "cosmic-turtle"))
+O = os.environ["OUTIL"]
 D = R / "sorties/preuves"; D.mkdir(parents=True, exist_ok=True)
 def outil(nom, *a):
     debut = time.monotonic()
@@ -12,7 +12,7 @@ def outil(nom, *a):
     return r.returncode == 0
 po2 = sys.argv[1]
 for nom in sys.argv[2:]:
-    src = B / "cosmic-turtle/libsodium-programs" / f"{nom}.c"
+    src = S / "libsodium-programs" / f"{nom}.c"
     brut, court = D / f"{nom}.brut", D / f"{nom}.court"
     if outil(nom, "prouver", src, po2, brut) and outil(nom, "compresser", brut, court):
         outil(nom, "verifier", src, brut, 21); outil(nom, "verifier", src, court, 21)

@@ -42,4 +42,4 @@ risc0-zkos-v1compat = "=2.2.3"
 risc0-zkvm = { version = "=3.2.0", default-features = false, features = ["client", "disable-dev-mode"] }
 T
 echo 'fn main(){}' > $R/outil/src/main.rs
-cp /mnt/c/Users/ewenb/Documents/preuve-tests/Cargo.lock $R/Cargo.lock
+cp $PREUVE_TESTS/Cargo.lock $R/Cargo.lock

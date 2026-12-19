@@ -1,12 +1,13 @@
 """Compare l'assembleur de nos exécutions (sans preuve) à celui des reçus publiés."""
 import hashlib, os, pathlib, re, subprocess
 from concurrent.futures import ThreadPoolExecutor
-B = pathlib.Path.home() / "zk-chibicc"; S = B / "cosmic-turtle"; D = B / "replique/sorties" / os.environ.get("SORTIE", "comparaison")
-O = pathlib.Path.home() / ".cache/zk-chibicc/release/outil"
+R = pathlib.Path(__file__).resolve().parents[1]; S = pathlib.Path(os.environ.get("COSMIC", R.parent / "cosmic-turtle"))
+D = R / "sorties" / os.environ.get("SORTIE", "comparaison")
+O = os.environ["OUTIL"]
 LIB = os.environ.get("LIB", "libsodium")
 D.mkdir(parents=True, exist_ok=True)
 def outil(*a):
-    r = subprocess.run([O, *map(str, a)], cwd=B / "replique", capture_output=True, text=True)
+    r = subprocess.run([O, *map(str, a)], cwd=R, capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else "ECHEC " + r.stderr.strip()[-200:]
 sources = {hashlib.sha256(p.read_bytes()).hexdigest(): p for p in (S / f"{LIB}-programs").glob("*.c")}
 def traiter(recu):

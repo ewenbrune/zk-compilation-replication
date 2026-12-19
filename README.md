@@ -1,19 +1,26 @@
-# Réplication de « Verifiable Provenance of Software Artifacts with Zero-Knowledge Compilation »
+# zk-compilation-replication
 
-Réplication indépendante de l'article de Ron et Monperrus ([arXiv 2602.11887](https://arxiv.org/abs/2602.11887)), avec RISC Zero 3.2.0, plus une mesure de ce qu'apporte la compression des preuves. Travail en cours, non relu par les auteurs.
+Réplication indépendante de « Verifiable Provenance of Software Artifacts with Zero-Knowledge Compilation » ([arXiv 2602.11887](https://arxiv.org/abs/2602.11887)) : vérification des preuves publiées, puis reprise du protocole. Travail en cours, non relu par les auteurs.
 
-- [RESULTATS.md](RESULTATS.md) : mesures, écarts avec l'article, limites.
-- [REPRISE.md](REPRISE.md) : restaurer l'environnement, reste à faire.
+**Lire [RESULTATS.md](RESULTATS.md)** : résultats, erreurs relevées, limites. Les améliorations proposées sont à part, dans [zk-compilation-improvements](https://github.com/ewenbrune/zk-compilation-improvements).
 
 | Dossier | Contenu |
 |---|---|
-| `outil/` | Prouver, compresser, vérifier et falsifier |
-| `guest/`, `guest_ancien/`, `guest_partage/` | ChibiCC de septembre, de février, et avec réserve mémoire partagée |
-| `guest_piege/` | Compilateur **piégé**, pour démontrer l’attaque : ne pas utiliser |
-| `verifieur_auteurs/`, `verifieur_constante/` | Vérificateur des auteurs, avant et après leur TODO |
+| `guest/`, `guest_ancien/` | ChibiCC des auteurs, de septembre et de février 2026, avec les binaires exacts |
+| `verifieur_auteurs/` | Vérificateur des auteurs, sans ses 3 lignes de journalisation |
+| `verif200/` | Vérificateur RISC Zero 2.0.0, **version vulnérable** : seulement pour relire les preuves publiées |
+| `outil/` | Notre outil : exécuter, prouver, vérifier, falsifier |
 | `platform/` | Couche entre le C et RISC Zero |
-| `scripts/` | Campagnes, comparaison, bilan |
-| `sorties/` | Mesures et assembleurs (preuves dans l'archive à part) |
-| `verif200/` | Vérificateur RISC Zero 2.0.0, **version vulnérable** : seulement pour relire les reçus des auteurs |
+| `scripts/` | Campagnes et comparaisons ; `historique/` garde les scripts ponctuels tels quels |
+| `sorties/` | Mesures et assembleurs, sans les preuves, trop lourdes pour Git |
 
-`guest*/`, `platform/` et `verifieur_auteurs/` viennent de [cosmic-turtle](https://archive.softwareheritage.org/swh:1:rev:35ce3539e59d1e60cf034d0884f1efc239482653;origin=https://github.com/ASSERT-KTH/cosmic-turtle) (licence MIT, voir [LICENSE-cosmic-turtle](LICENSE-cosmic-turtle)), parfois modifiés.
+Les fichiers `resultats.csv` contiennent aussi des colonnes sur la compression (`compression_s`, `court_*`) : elles viennent des mêmes passages et servent au dépôt des améliorations.
+
+## Environnement
+
+- Linux x86-64, `rzup` avec cargo-risczero 3.2.0, r0vm 3.2.0 et Rust 1.97.0 ; bibliothèques figées par `Cargo.lock`.
+- [cosmic-turtle](https://github.com/ASSERT-KTH/cosmic-turtle), commit `35ce353`, à côté de ce dépôt (ou variable `COSMIC`).
+- Pour recompiler les guests : [compilateur C de RISC Zero](https://github.com/risc0/toolchain/releases/download/2024.01.05/riscv32im-linux-x86_64.tar.xz), sha256 `cc19497db5fd1ccd92fa3d315a33cacd4ba480f8d21b3c84dfb5493cfd68da0d`.
+- Pour la carte NVIDIA : CUDA 12.9.1 et `scripts/batir_cuda.sh`.
+
+`guest*/`, `platform/` et `verifieur_auteurs/` viennent de cosmic-turtle, licence MIT ([LICENSE-cosmic-turtle](LICENSE-cosmic-turtle)).

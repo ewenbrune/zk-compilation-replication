@@ -1,8 +1,8 @@
 """Résume la campagne et la compare aux mesures publiées."""
 import csv, hashlib, os, pathlib, statistics as st
 LIB = os.environ.get("LIB", "libsodium"); CAMPAGNE = os.environ.get("CAMPAGNE", "campagne_cuda"); COMPARAISON = os.environ.get("SORTIE", "comparaison")
-R = pathlib.Path.home() / "zk-chibicc/replique"; D = R / "sorties" / CAMPAGNE
-S = R.parent / "cosmic-turtle" / f"{LIB}-processed-programs"
+R = pathlib.Path(__file__).resolve().parents[1]; D = R / "sorties" / CAMPAGNE
+S = pathlib.Path(os.environ.get("COSMIC", R.parent / "cosmic-turtle")) / f"{LIB}-processed-programs"
 l = list(csv.DictReader(open(D / "resultats.csv")))
 for x in l: print(" ".join(x[k] or "-" for k in list(x)[:11]), x["erreur"][:200])
 ok = [x for x in l if x["court_o"]]
