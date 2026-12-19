@@ -23,6 +23,7 @@ The `results.csv` files also have columns about compression (`compression_s`, `s
 - [cosmic-turtle](https://github.com/ASSERT-KTH/cosmic-turtle), commit `35ce353`, next to this repository (or the `COSMIC` variable).
 - The scripts find our tool through the `TOOL` variable (path of the compiled binary).
 - To recompile the guests: [RISC Zero C compiler](https://github.com/risc0/toolchain/releases/download/2024.01.05/riscv32im-linux-x86_64.tar.xz), sha256 `cc19497db5fd1ccd92fa3d315a33cacd4ba480f8d21b3c84dfb5493cfd68da0d`.
+  Then run `scripts/build_guest.sh GUEST_FOLDER`, with `RISCV_GCC` set to its `riscv32-unknown-elf-gcc` and `TOOL` to our tool. On another machine, expect another image ID: the binary contains the path of the Cargo folder.
 - For the NVIDIA GPU: CUDA 12.9.1 and `scripts/build_cuda.sh`.
 
 `guest*/`, `platform/` and `authors_verifier/` come from cosmic-turtle, MIT license ([LICENSE-cosmic-turtle](LICENSE-cosmic-turtle)).
