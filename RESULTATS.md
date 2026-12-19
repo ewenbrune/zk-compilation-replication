@@ -128,3 +128,31 @@ Leur vérificateur (code inchangé, sauf 3 lignes de journalisation retirées ; 
 
 - Les 33 reçus de `processed-programs` et celui de `csmith-programs` viennent du mode développement (`RISC0_DEV_MODE=true`, variante « fake ») : ils ne prouvent rien. Ce sont des essais sur des fichiers libsodium, pas les programmes csmith.
 - Les 200 programmes csmith et leurs reçus ne sont pas dans le dépôt : cette partie n'est pas réplicable avec les mêmes entrées. (Correction : nous avions écrit que le dépôt en publiait 33 reçus.)
+
+# Leur TODO appliqué : empreinte fixée à la compilation (19 décembre 2026)
+
+`verifieur_constante/` est leur vérificateur, où `build.rs` calcule l'empreinte une fois et en fait une constante. Les auteurs prévoyaient ce changement pour la sécurité (TODO dans `host` et `verifier`), sans parler du temps. Temps complet du programme, 5 essais sauf mention ; mesures : `sorties/todo/mesures.txt`.
+
+| Preuve | Avant (médiane) | Après (médiane) | Gain |
+|---|---|---|---|
+| crypto_auth, brute (2 morceaux) | 32,0 s | 0,058 s | environ 550 fois |
+| codecs, brute (64 morceaux) | 33,7 s | 1,80 s | environ 19 fois |
+| crypto_auth, compressée | 31,7 s (1 essai) | 0,026 s | environ 1 200 fois |
+| codecs, compressée | 31,8 s (1 essai) | 0,028 s | environ 1 100 fois |
+
+Une fois le coût fixe retiré, la taille de la preuve brute redevient visible (0,06 s contre 1,8 s), et la compression l'efface (0,03 s dans les deux cas).
+
+## Remplacement du compilateur
+
+`guest_piege/` : compilateur piégé de démonstration, qui fait toujours réussir `crypto_auth_verify`. Source intacte, preuve valide.
+
+| Cas | Avant | Après |
+|---|---|---|
+| Tout est honnête | accepté | accepté |
+| Source altérée | refusé | refusé |
+| Compilateur remplacé sur le disque du vérificateur, avec une preuve faite avec lui | **accepté, assembleur piégé écrit** | refusé |
+| Preuve du compilateur piégé, disque intact | refusé | refusé |
+
+Limite : la confiance se déplace vers le binaire du vérificateur et vers le compilateur présent quand on le construit. L'empreinte attendue doit être publiée par un canal sûr.
+
+Chronologie à respecter dans un article : la cause du temps de vérification a été trouvée par la mesure, avant d'appliquer ce TODO.

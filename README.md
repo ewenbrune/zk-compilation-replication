@@ -9,6 +9,8 @@ Réplication indépendante de l'article de Ron et Monperrus ([arXiv 2602.11887](
 |---|---|
 | `outil/` | Prouver, compresser, vérifier et falsifier |
 | `guest/`, `guest_ancien/`, `guest_partage/` | ChibiCC de septembre, de février, et avec réserve mémoire partagée |
+| `guest_piege/` | Compilateur **piégé**, pour démontrer l’attaque : ne pas utiliser |
+| `verifieur_auteurs/`, `verifieur_constante/` | Vérificateur des auteurs, avant et après leur TODO |
 | `platform/` | Couche entre le C et RISC Zero |
 | `scripts/` | Campagnes, comparaison, bilan |
 | `sorties/` | Mesures et assembleurs (preuves dans l'archive à part) |
