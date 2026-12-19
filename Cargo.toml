@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["platform", "outil", "verifieur_auteurs"]
+
+[profile.dev]
+opt-level = 3
+
+# Comme `cargo run` chez les auteurs : sans optimisation.
+[profile.lent]
+inherits = "dev"
+opt-level = 0
+
+[patch.crates-io]
+circom-witnesscalc = { path = "coquille/circom-witnesscalc" }
