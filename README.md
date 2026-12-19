@@ -12,6 +12,7 @@ Réplication indépendante de « Verifiable Provenance of Software Artifacts wit
 | `outil/` | Notre outil : exécuter, prouver, vérifier, falsifier |
 | `platform/` | Couche entre le C et RISC Zero |
 | `scripts/` | Campagnes et comparaisons ; `historique/` garde les scripts ponctuels tels quels |
+| `figures/` | Figure 4 et tableaux de l'article refaits (SVG, PDF, PNG, Markdown, LaTeX) |
 | `sorties/` | Mesures et assembleurs, sans les preuves, trop lourdes pour Git |
 
 Les fichiers `resultats.csv` contiennent aussi des colonnes sur la compression (`compression_s`, `court_*`) : elles viennent des mêmes passages et ne servent pas à la réplication.

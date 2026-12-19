@@ -30,6 +30,10 @@ Compilateur des auteurs de septembre 2026 (qui gère plus de 6 arguments), RISC 
 | Taille, article | 257 / 546 / 9 594 ko | 221 / 546 / 2 882 ko |
 | Taille, nous | 257 / 801 / 17 460 ko | 221 / 789 / 5 151 ko |
 
+![Figure 4 refaite avec les mesures des auteurs et les nôtres](figures/figure4.svg)
+
+Figure 4 et tableau I de l'article refaits : `figures/`, par `scripts/figures.py`. La vérification n'y a pas le même sens : programme entier chez les auteurs, preuve seule chez nous (voir partie 4, point 4).
+
 Falsifications de l'article (compilateur, source, sortie, rejeu) : 52 refus sur 52 pour chacune ; le témoin honnête est accepté 52 fois sur 52.
 
 Temps de preuve répétés, 5 tours (`sorties/repetitions.csv`) :
