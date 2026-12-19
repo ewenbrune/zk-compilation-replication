@@ -69,5 +69,6 @@ Les 200 programmes générés par csmith ne sont pas dans le dépôt des auteurs
 - Campagne complète : une seule preuve par fichier ; seuls six fichiers ont été répétés.
 - Le comportement de l'assembleur n'a pas été testé, sauf sur une fonction à 8 arguments.
 - Groth16 est désactivé (inutile ici).
-- Le mot `const` est absent des 56 sources : elles ont sans doute été modifiées, ce que nous n'avons pas vérifié.
+- Le mot `const` est absent des 56 sources : elles ont sans doute été modifiées, ce que nous n'avons pas vérifié. Les auteurs disent le retirer pour leurs essais Coreutils, car leur ChibiCC ne le gère pas.
+- Le dépôt des auteurs contient aussi des essais sur Coreutils et Tigress, que nous n'avons pas refaits.
 - Les auteurs n'ont pas encore été contactés.

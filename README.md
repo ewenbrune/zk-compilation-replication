@@ -14,7 +14,7 @@ Réplication indépendante de « Verifiable Provenance of Software Artifacts wit
 | `scripts/` | Campagnes et comparaisons ; `historique/` garde les scripts ponctuels tels quels |
 | `sorties/` | Mesures et assembleurs, sans les preuves, trop lourdes pour Git |
 
-Les fichiers `resultats.csv` contiennent aussi des colonnes sur la compression (`compression_s`, `court_*`) : elles viennent des mêmes passages et servent au dépôt des améliorations.
+Les fichiers `resultats.csv` contiennent aussi des colonnes sur la compression (`compression_s`, `court_*`) : elles viennent des mêmes passages et ne servent pas à la réplication.
 
 ## Environnement
 
